@@ -101,7 +101,7 @@ makedepends=(
 
 options=('!ccache' 'lto')
 
-_commit=834b52e3dd55330654061eb6db82085e659b0609
+_commit=b244a81c1096a06b516b7d44ab65586d41a234bc
 _src_name=JetBrainsRuntime-${_commit}
 
 # Prebuilt JCEF jmods
