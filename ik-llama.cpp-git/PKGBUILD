@@ -1,5 +1,5 @@
 pkgname=llama.cpp-git
-pkgver=b6663.r1.c8dedc999
+pkgver=t0002.r1540.02bc41b19
 pkgrel=1
 pkgdesc="Port of Facebook's LLaMA model in C/C++"
 arch=('armv7h' 'aarch64' 'x86_64')
