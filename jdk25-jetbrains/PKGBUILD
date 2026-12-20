@@ -314,6 +314,7 @@ build() {
     --with-native-debug-symbols=none \
     --disable-warnings-as-errors \
     --disable-ccache \
+    --with-boot-jdk-jvmargs=-Xshare:off \
     --enable-linktime-gc \
     --with-jmod-compress="zip-9" \
     --with-extra-cflags="${_extra_cflags}" \
@@ -368,6 +369,18 @@ build() {
     --generate-cds-archive \
     --output "$_img"
 
+  # jlink's CDS plugin creates only the normal and nocoops archives. Add the
+  # compact-header archive for normal compressed-oops heaps, so users can opt in
+  # with -XX:+UseCompactObjectHeaders without losing class sharing. Skip the
+  # nocoops compact-header variant: it only matters for heaps too large for
+  # compressed oops and costs another ~34 MB installed.
+  "${_img}/bin/java" -Xshare:dump \
+    -XX:SharedArchiveFile="${_img}/lib/server/classes_coh.jsa" \
+    -XX:+UnlockExperimentalVMOptions \
+    -XX:+UseCompactObjectHeaders \
+    -XX:+UseG1GC \
+    -Xmx128M -Xms128M
+
   grep -v '^JAVA_VERSION' "${JSDK}/release" | grep -v '^MODULES' >> "${_img}/release"
   cp -a "${JSDK}/demo" "${_img}/"
   cp "${JSDK}/lib/src.zip" "${_img}/lib/"
@@ -379,10 +392,23 @@ build() {
 }
 
 check() {
-  cd "${srcdir}/${_src_name}"
+  cd "${srcdir}/${_src_name}" || exit 1
   local _img="build/${_conf_name}/images/jdk-jcef"
   "${_img}/bin/java" -version
   "${_img}/bin/java" --list-modules | grep -E '^(jcef|gluegen\.rt|jogl\.all)(@[0-9][^ ]*)?$'
+
+  if [[ ! -s "${_img}/lib/server/classes_coh.jsa" ]]; then
+    echo "ERROR: compact object header CDS archive is missing"
+    return 1
+  fi
+  if ! "${_img}/bin/java" \
+      -XX:+UnlockExperimentalVMOptions \
+      -XX:+UseCompactObjectHeaders \
+      -Xshare:on -version >/dev/null 2>&1; then
+    echo "ERROR: compact object header CDS archive is not usable"
+    return 1
+  fi
+  echo "compact object header CDS archive OK"
 
   # --- validate version strings ---
   # The JDK assembles the runtime version as <number>+<build>-<opt>; the build
