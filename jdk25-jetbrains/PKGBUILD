@@ -30,7 +30,7 @@
 
 pkgbase=jdk25-jetbrains
 pkgname=(jre25-jetbrains jre25-jetbrains-jcef jdk25-jetbrains-devel jdk25-jetbrains-jmods jdk25-jetbrains-jmods-jcef jdk25-jetbrains)
-pkgrel=9
+pkgrel=10
 pkgdesc='JetBrains Runtime 25 runtime with JCEF (OpenJDK 25 fork with DCEVM, Chromium embedding and improved font/desktop integration)'
 arch=("$CARCH")
 url='https://github.com/JetBrains/JetBrainsRuntime'
@@ -101,7 +101,7 @@ makedepends=(
 
 options=('!ccache' 'lto')
 
-_commit=9049fa1ced47ea1deb6a9913fd9a92da575e1118
+_commit=3ee6261384178b71edef018fe5b246e4ec7cef13
 _src_name=JetBrainsRuntime-${_commit}
 
 # Prebuilt JCEF jmods
@@ -244,10 +244,11 @@ _jbr_conf="$(curl -fsSL "https://raw.githubusercontent.com/JetBrains/JetBrainsRu
 pkgver="$(_jbr_version <(printf '%s\n' "$_jbr_conf"))+${pkgrel}.arch.${_jbr_build}"
 
 build() {
-  cd "${srcdir}/${_src_name}"
+  cd "${srcdir}/${_src_name}" || exit
 
   # OpenJDK's build system controls its own parallelism; a -j in MAKEFLAGS
   # breaks it (same workaround as Arch's java25-openjdk PKGBUILD).
+
   local _makeflag_j=$(printf '%s' "${MAKEFLAGS-}" | sed -En 's/.*-j([0-9]+).*/\1/p')
   export MAKEFLAGS=${MAKEFLAGS/-j${_makeflag_j}/}
 
