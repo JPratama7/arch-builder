@@ -13,7 +13,7 @@ fi
 
 pkgbase=linux-lilium
 _major=7.3
-pkgver=${_major}.7
+pkgver=${_major}.10
 _branch=7.x
 pkgrel=1
 pkgdesc='Linux Kernel - Current Stable (CURRENT) with Custom Patches'
@@ -65,8 +65,9 @@ source=("https://cdn.kernel.org/pub/linux/kernel/v${_branch}/linux-${pkgver}.tar
         "${_patches}poc-selector-v3-patches/0001-7.3-rc1-poc-selector-v3.0.2.patch"
 
 
-        "${_patches}io_uring-v5-patches/0001-io_uring-v5-patches.patch"
-        "${_patches}xhci-v4-patches/0001-xhci-v4-patches.patch"
+        "${_patches}io_uring-v6-patches/0001-io_uring-v6-patches.patch"
+        "${_patches}xhci-v5-patches/0001-xhci-v5-patches.patch"
+        "${_patches}amdgpu-patches/0001-amdgpu-patches.patch"
 
         "${_patches}amd-pstate-patches/0001-amd-pstate-patches.patch"
 
@@ -152,17 +153,18 @@ validpgpkeys=(
 )
 
 # https://www.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
-sha256sums=('c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d'
+sha256sums=('42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1'
             'SKIP'
             '1ac18cad2578df4a70f9346f7c6fccbb62f042a0ee0594817fdef9f2704904ee'
             'bb03d28b8af371cd47eebf18378197c57e26c951d33c872d52ae97a2690d1ec6'
             'ff30b00e4d2eca5ab6a0ca3d703a9adb70d0a538ab1ecd17f786bce0fed8ba20'
             '961ff164044f698b2aa0e64ab9a9a12ec8d95fafe5e42b9a99bad0620130d513'
-            '59349771e5cde001b5456b29b9d302f5dca9cdbe60beb43d1161a85b21c1a82d'
+            'bc293be028968d2857eae58325f1aaade680d33aaf73457dc62cca98d7b8dc5f'
             '962359849dfbe6a7a67120cbeb2137d583e3d620b3e40f0bf4f4f161fc17010c'
-            '17cbc9b900a7aaece83198f197474a5edf4e836da61e04991b0f450ead171dc2'
-            '9b1f7665590a4ac3e299392c43d5dc80fb4797964971ab4a87412654293cc707'
-            'd17b040a10af7400d12695be9f4a92045863b6a6d89bf306c5ae5ba8b92cc58e'
+            'c22730f2c67d86ed8bf20a2873652140eef60a87303678b20da0091b2a5f4658'
+            '353af52a514398195549dff322fbfaf92d87d6ce7c535c658c9c6e0eae9dad9b'
+            '6653d853e76d86d80c3162b2dab15824dd89fe4f0d2bac16afee8a82852e9515'
+            '3da26d7aa1700e1ed40bca93c00a99974c030789139b58983f12014cd494e2a3'
             '3f31075b9f975f49b724cf103afe6bbda43e94e929dc7dbc2b3d79e8aaa55f48'
             'bb1ead8195d2676cde87be304ac6ebbb9adeda2d27a7bf5a3907f24aeeb485cf'
             '9c11a233168e08a74691ac175b6d1e930e8f03841785ae81ba3c50ac3fcbae81'
@@ -181,7 +183,7 @@ sha256sums=('c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d'
             '36eb42e45fdbcb79d267e1e6cbf10fcee9b54795884df5c6b64ae08196661502'
             '6213e06443e6ed53dc58f4b9ff62f3332ad0afc1471e3f8a9c9e36c02751ebcb'
             '0305a2177c7b53cd5d2e38a66f64f739e8c9c3164fc5cc75382e30bc9e58e2a7'
-            '30c29922d61848dc76b706664f79dc8610ff102973122a378381772a3b04463e'
+            '7685fcb1f2dbda21523e5999924fea262a1593c56af975069e8b73e4e02b32f3'
             'badbf6cca089a106b88e39c3d2918a8152e72bbfead95378e409bf1334db56bc'
             '2db59876a220a296c9bab6b8c7fca91bb76fc310a98efdb33d2420c2c9a735cf'
             'ad4b2d28cbf5eec16a7131a2ad1f54f469a43b7630102e7c8e249bbf86736177'
