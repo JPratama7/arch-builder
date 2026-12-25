@@ -30,7 +30,7 @@
 
 pkgbase=jdk25-jetbrains
 pkgname=(jre25-jetbrains jre25-jetbrains-jcef jdk25-jetbrains-devel jdk25-jetbrains-jmods jdk25-jetbrains-jmods-jcef jdk25-jetbrains)
-pkgrel=10
+pkgrel=1
 pkgdesc='JetBrains Runtime 25 runtime with JCEF (OpenJDK 25 fork with DCEVM, Chromium embedding and improved font/desktop integration)'
 arch=("$CARCH")
 url='https://github.com/JetBrains/JetBrainsRuntime'
@@ -101,16 +101,16 @@ makedepends=(
 
 options=('!ccache' 'lto')
 
-_commit=3ee6261384178b71edef018fe5b246e4ec7cef13
+_commit=da90a9efc6151beb4c1aeb817654d88ba5d1a6cb
 _src_name=JetBrainsRuntime-${_commit}
 
 # Prebuilt JCEF jmods
 # jbrsdk_jcef bundle matching the jbr release build.
-_jcef_rel=25.0.5.1-linux-x64-b635.102
+_jcef_rel=25.0.5.1-linux-x64-b635.117
 _jcef_dirname=jbrsdk_jcef-${_jcef_rel}
 
 # Official sha512 from JetBrains' release checksum file
-_jcef_sha512=6c84f979a63766be3c765d293dceddefca3b86856b6e70c2418a115bfd2b84c5ed8f471e6e31639f630d0aca66f1916e286658edc0f20a98e9815cadd6f5080a
+_jcef_sha512=b81ea9d7fbccb0c5ad538865cbe104bce4c1657dd8c3014fd4494cfc04f0ca39b1eba9c98367d8f24c8b6d84b558778eb285f64d2dfade7b7d3bdc3a858405ef
 
 # jtreg test harness for check()
 _jtreg_ver=8.3+1
@@ -121,8 +121,8 @@ source=(
   "jtreg-${_jtreg_ver}.zip::https://builds.shipilev.net/jtreg/jtreg-${_jtreg_ver//+/%2B}.zip"
 )
 # SKIP for the source tarball
-sha512sums=('9115753761e7f692c214e3265e73003bd731a0f65de3878bd8bdeb8797f262db0c5673b398eed68ef302818ed6a65559855c4f8a8bae7da3c297289ac8c78af6'
-            '6c84f979a63766be3c765d293dceddefca3b86856b6e70c2418a115bfd2b84c5ed8f471e6e31639f630d0aca66f1916e286658edc0f20a98e9815cadd6f5080a'
+sha512sums=('c9f6b782c8702c7825f207ef1199bbe2caa4c782217cfec878d8a8ddbe7cf5d52a16a7df4a04f6c4f34942bfaf5d42a18cdbd5c4c554706c8b9c81acc0057d9f'
+            'b81ea9d7fbccb0c5ad538865cbe104bce4c1657dd8c3014fd4494cfc04f0ca39b1eba9c98367d8f24c8b6d84b558778eb285f64d2dfade7b7d3bdc3a858405ef'
             '57d29699f53a564cd84bd7756ddba7f52e4af753845c7951022b53dc09e09bf533276c8ac84c1978a86723adc2850ee3e78f27610e5ccd43a722691600a5b868')
 
 _jvmdir=/usr/lib/jvm/java-25-jetbrains
