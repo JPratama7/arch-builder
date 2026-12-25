@@ -1,3 +1,5 @@
+# Maintainer: JPratama7 <josepratama080@gmail.com>
+
 _pkgname=quickshell
 pkgname="$_pkgname-git"
 pkgver=0.3.2.r7.g2b4501a
@@ -17,13 +19,18 @@ depends=(
     'wayland'
     'libdrm'
     'mesa'
-    'vulkan-headers'
     'polkit'
+    'gcc-libs'
+    'glibc'
+    'glib2'
+    'pam'
+    'libglvnd'
+    'hicolor-icon-theme'
 )
 makedepends=(
     'spirv-tools'
     'qt6-shadertools'
-    'wayland'
+    'vulkan-headers'
     'wayland-protocols'
     'cli11'
     'ninja'
