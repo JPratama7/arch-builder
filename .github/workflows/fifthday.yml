@@ -30,6 +30,7 @@ jobs:
       - id: makepkg
         uses: JPratama7/pkgbuild-action@original
         with:
+          maxJobs: "4"
           pkgdir: ${{ matrix.build }}
           makepkgArgs: "--skippgpcheck"
           forceBuild: ${{ github.event.inputs.forceBuild }}
@@ -85,7 +86,7 @@ jobs:
       - id: makepkg
         uses: JPratama7/pkgbuild-action@original
         with:
-          maxJobs: "99"
+          maxJobs: "4"
           gccPflags: "y"
           forceBuild: ${{ github.event.inputs.forceBuild }}
           chaoticAur: "y"
