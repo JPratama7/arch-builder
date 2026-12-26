@@ -13,7 +13,7 @@ fi
 
 pkgbase=linux-lilium
 _major=7.3
-pkgver=${_major}.10
+pkgver=${_major}.11
 _branch=7.x
 pkgrel=1
 pkgdesc='Linux Kernel - Current Stable (CURRENT) with Custom Patches'
@@ -60,12 +60,11 @@ source=("https://cdn.kernel.org/pub/linux/kernel/v${_branch}/linux-${pkgver}.tar
 
         "https://www.kernel.org/pub/linux/kernel/projects/rt/7.3/patch-7.3-rt2.patch.gz"
         "${_patches}arch-patches-sep/0001-add-sysctl-to-allow-disabling-unprivileged-CLONE_NEW.patch"
-        "${_patches}bore-v2-patches/0001-linux7.3-rc2-bore-7.0.1.patch"
-        "${_patches}lru-cast-v4-patches/0001-7.3-rc7-lru_cast-v0.3.0.patch"
-        "${_patches}poc-selector-v3-patches/0001-7.3-rc1-poc-selector-v3.0.2.patch"
+        "${_patches}bore-v3-patches/0001-linux7.3.10-bore-7.0.6.patch"
+        "${_patches}lru-cast-v5-patches/0001-7.3.10-lru_cast-v0.3.2.patch"
+        "${_patches}poc-selector-v4-patches/0001-7.3.10-poc-selector-v3.0.2.patch"
 
 
-        "${_patches}io_uring-v6-patches/0001-io_uring-v6-patches.patch"
         "${_patches}xhci-v5-patches/0001-xhci-v5-patches.patch"
         "${_patches}amdgpu-patches/0001-amdgpu-patches.patch"
 
@@ -88,7 +87,7 @@ source=("https://cdn.kernel.org/pub/linux/kernel/v${_branch}/linux-${pkgver}.tar
         "${_patches}kbuild-cachyos-patches/0001-Cachy-Allow-O3.patch"
         "${_patches}reflex-patches/0001-linux7.3-reflex0.4.0.patch"
         "${_patches}v4l2loopback-v2-patches/0001-media-v4l2-core-add-v4l2loopback-driver.patch"
-        "${_patches}adios-iosched-default-on-v2-patches/0001-iosched-7.3-introduce-ADIOS-I-O-scheduler.patch"
+        "${_patches}adios-iosched-default-on-v3-patches/0001-iosched-7.3-introduce-ADIOS-I-O-scheduler.patch"
         "${_patches}block-patches-all/0001-block-patches.patch"
         "${_patches}hdmi-patches/0001-hdmi-patches.patch"
         "${_patches}vesa-patches/0001-vesa-patches.patch"
@@ -153,16 +152,15 @@ validpgpkeys=(
 )
 
 # https://www.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
-sha256sums=('42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1'
+sha256sums=('8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e'
             'SKIP'
             '1ac18cad2578df4a70f9346f7c6fccbb62f042a0ee0594817fdef9f2704904ee'
             'bb03d28b8af371cd47eebf18378197c57e26c951d33c872d52ae97a2690d1ec6'
             'ff30b00e4d2eca5ab6a0ca3d703a9adb70d0a538ab1ecd17f786bce0fed8ba20'
             '961ff164044f698b2aa0e64ab9a9a12ec8d95fafe5e42b9a99bad0620130d513'
-            'bc293be028968d2857eae58325f1aaade680d33aaf73457dc62cca98d7b8dc5f'
-            '962359849dfbe6a7a67120cbeb2137d583e3d620b3e40f0bf4f4f161fc17010c'
-            'c22730f2c67d86ed8bf20a2873652140eef60a87303678b20da0091b2a5f4658'
-            '353af52a514398195549dff322fbfaf92d87d6ce7c535c658c9c6e0eae9dad9b'
+            'ba84e877931beb20d15e261f0ad48c1fd6a4f676a3c3bbb3305e6744bf2cb503'
+            '2e72018c79844bf169608928e5d6e159ab2b8f9ea49c6218d60be3d1ff9f3ecd'
+            'e3aff1dd092afaf014ac1691ad3e7b580fbfe68734a04139c0bfdda7ac5a0087'
             '6653d853e76d86d80c3162b2dab15824dd89fe4f0d2bac16afee8a82852e9515'
             '3da26d7aa1700e1ed40bca93c00a99974c030789139b58983f12014cd494e2a3'
             '3f31075b9f975f49b724cf103afe6bbda43e94e929dc7dbc2b3d79e8aaa55f48'
@@ -180,7 +178,7 @@ sha256sums=('42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1'
             '5397925a9819aecaed410921d889e3fc2c8f2f0c2d4c1aab1c72cad5dfb0cc5e'
             'acf7e551eb3fdfd3340d4b2a45030def4d0b7195dba52f4cf1fdcfd17452363b'
             '98554d0c974e9a6f88e98cd0a015f5152a75cc68c77a0626dddde8ca8a660b92'
-            '36eb42e45fdbcb79d267e1e6cbf10fcee9b54795884df5c6b64ae08196661502'
+            '5cfab7f86fe855a6b0ed5b10cb64437ab8541e80eb430945d48f94531f82cb6a'
             '6213e06443e6ed53dc58f4b9ff62f3332ad0afc1471e3f8a9c9e36c02751ebcb'
             '0305a2177c7b53cd5d2e38a66f64f739e8c9c3164fc5cc75382e30bc9e58e2a7'
             '7685fcb1f2dbda21523e5999924fea262a1593c56af975069e8b73e4e02b32f3'
