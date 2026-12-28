@@ -15,7 +15,7 @@ pkgbase=linux-lilium
 _major=7.3
 pkgver=${_major}.11
 _branch=7.x
-pkgrel=1
+pkgrel=2
 pkgdesc='Linux Kernel - Current Stable (CURRENT) with Custom Patches'
 url="http://www.kernel.org/"
 arch=(
@@ -302,7 +302,8 @@ prepare() {
                  -e FUNCTION_TRACE_ARGS \
                  -e PROBE_EVENTS_BTF_ARGS \
                  -e IO_URING_BPF_OPS \
-                 -e AUFS_FS
+                 -e AUFS_FS \
+                 -e CONFIG_CPU_FREQ_GOV_REFLEX
 
 
   # enable LTO_CLANG_THIN
