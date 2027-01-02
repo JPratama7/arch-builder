@@ -1,4 +1,4 @@
-pkgname=llama.cpp-git
+pkgname=ik-llama.cpp-git
 pkgver=t0002.r1540.02bc41b19
 pkgrel=1
 pkgdesc="Port of Facebook's LLaMA model in C/C++"
@@ -14,12 +14,12 @@ optdepends=(
   'python-numpy: convert_hf_to_gguf.py python script'
   'python-pytorch: convert_hf_to_gguf.py python script'
 )
-conflicts=("${pkgname%%-git}")
-provides=("${pkgname%%-git}")
-source=("${pkgname%%-git}::git+${url}")
+conflicts=('llama.cpp' 'llama.cpp-git' 'llama-cpp')
+provides=('llama.cpp' 'llama-cpp')
+source=("llama.cpp::git+${url}")
 
 pkgver() {
-  cd "${srcdir}/${pkgname%%-git}"
+  cd "${srcdir}/llama.cpp"
 
   printf "%s" "$(git describe --tags | sed 's/\([^-]*-\)g/r\1/;s/-/./g')"
 }
@@ -27,7 +27,7 @@ pkgver() {
 build() {
   cmake \
     -B "${srcdir}/build" \
-    -S "${srcdir}/${pkgname%%-git}" \
+    -S "${srcdir}/llama.cpp" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DLLAMA_BUILD_TESTS=0 \
@@ -41,7 +41,7 @@ build() {
 package() {
   DESTDIR="${pkgdir}" cmake --install "${srcdir}/build"
 
-  install -Dm644 "${srcdir}/${pkgname%%-git}/LICENSE" \
+  install -Dm644 "${srcdir}/llama.cpp/LICENSE" \
     -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
 
